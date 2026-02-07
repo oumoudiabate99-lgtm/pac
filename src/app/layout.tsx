@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ClassChange | Emploi du temps étudiant',
-  description: 'Consultez votre emploi du temps et restez informé des changements en temps réel.',
+  title: 'ClassChange – INTEC SUP | Programme Officiel',
+  description: 'Application officielle de l’université INTEC SUP pour consulter le programme académique hebdomadaire.',
 };
 
 export default function RootLayout({
