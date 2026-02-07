@@ -1,3 +1,79 @@
+import Link from 'next/link';
+import { Header } from '@/components/Header';
+import { FILIERES } from '@/lib/data';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
+import { ChevronRight, Code, Briefcase, Palette, Languages, GraduationCap } from 'lucide-react';
+
+const iconMap: Record<string, any> = {
+  Code: Code,
+  Briefcase: Briefcase,
+  Palette: Palette,
+  Languages: Languages,
+};
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      
+      <main className="max-w-7xl mx-auto px-4 py-12 md:px-8">
+        <section className="mb-12">
+          <div className="flex items-center gap-3 mb-4">
+            <GraduationCap className="h-8 w-8 text-primary" />
+            <h1 className="text-3xl md:text-4xl font-headline font-extrabold tracking-tight">
+              Bienvenue sur ClassChange
+            </h1>
+          </div>
+          <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
+            Consultez votre emploi du temps hebdomadaire et restez informé en temps réel des modifications apportées par vos professeurs.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-headline font-bold mb-6 text-primary flex items-center gap-2">
+            Sélectionnez votre Filière
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {FILIERES.map((filiere) => {
+              const IconComp = iconMap[filiere.icon] || Code;
+              return (
+                <Link key={filiere.id} href={`/programme/${filiere.id}`} className="group">
+                  <Card className="h-full transition-all duration-300 group-hover:shadow-lg group-hover:-translate-y-1 border-2 border-transparent hover:border-primary/20">
+                    <CardHeader>
+                      <div className="w-12 h-12 rounded-xl bg-primary/5 text-primary flex items-center justify-center mb-4 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                        <IconComp className="h-6 w-6" />
+                      </div>
+                      <CardTitle className="font-headline font-bold text-xl group-hover:text-primary transition-colors">
+                        {filiere.name}
+                      </CardTitle>
+                      <CardDescription className="text-sm line-clamp-2 mt-2">
+                        {filiere.description}
+                      </CardDescription>
+                    </CardHeader>
+                    <CardContent className="flex items-center justify-between text-primary font-semibold text-sm">
+                      Voir le programme
+                      <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+
+        <section className="mt-20 p-8 rounded-3xl bg-secondary/50 border border-border flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-lg">
+            <h3 className="text-2xl font-headline font-bold mb-3">Besoin d'aide ?</h3>
+            <p className="text-muted-foreground">
+              Si vous ne trouvez pas votre filière ou si vous constatez une erreur dans votre emploi du temps, veuillez contacter le secrétariat pédagogique.
+            </p>
+          </div>
+          <button className="bg-primary text-primary-foreground px-6 py-3 rounded-xl font-semibold hover:bg-primary/90 transition-all shadow-sm">
+            Contacter le support
+          </button>
+        </section>
+      </main>
+    </div>
+  );
 }

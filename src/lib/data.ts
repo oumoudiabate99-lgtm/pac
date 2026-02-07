@@ -1,0 +1,106 @@
+import { Filiere, ProgrammeCours } from './types';
+
+export const FILIERES: Filiere[] = [
+  {
+    id: 'cs',
+    name: 'Informatique & Développement',
+    description: 'Programmation, Algorithmique, Web et Logiciels.',
+    icon: 'Code',
+  },
+  {
+    id: 'business',
+    name: 'Gestion des Entreprises',
+    description: 'Marketing, Finance, Management et RH.',
+    icon: 'Briefcase',
+  },
+  {
+    id: 'design',
+    name: 'Design Graphique',
+    description: 'UI/UX, Illustration, Photographie et Médias.',
+    icon: 'Palette',
+  },
+  {
+    id: 'languages',
+    name: 'Langues Étrangères',
+    description: 'Traduction, Culture et Littérature internationale.',
+    icon: 'Languages',
+  },
+];
+
+export const SCHEDULES: ProgrammeCours[] = [
+  // Computer Science - Monday
+  {
+    id: 'cs-m1',
+    filiereId: 'cs',
+    day: 'Lundi',
+    startTime: '08:30',
+    endTime: '10:30',
+    subject: 'Algorithmique Avancée',
+    room: 'Amphi A',
+    professor: 'Dr. Martin',
+    isModified: false,
+    updateDate: '2023-10-01',
+  },
+  {
+    id: 'cs-m2',
+    filiereId: 'cs',
+    day: 'Lundi',
+    startTime: '10:45',
+    endTime: '12:45',
+    subject: 'Développement React',
+    room: 'Lab 4',
+    professor: 'Mme. Durand',
+    isModified: true,
+    updateDate: '2023-10-25',
+  },
+  // Computer Science - Tuesday
+  {
+    id: 'cs-t1',
+    filiereId: 'cs',
+    day: 'Mardi',
+    startTime: '14:00',
+    endTime: '16:00',
+    subject: 'Bases de Données SQL',
+    room: 'Salle 202',
+    professor: 'M. Lefebvre',
+    isModified: false,
+    updateDate: '2023-10-01',
+  },
+  {
+    id: 'cs-t2',
+    filiereId: 'cs',
+    day: 'Mardi',
+    startTime: '16:15',
+    endTime: '18:15',
+    subject: 'Sécurité Informatique',
+    room: 'Amphi B',
+    professor: 'Dr. Petit',
+    isModified: true,
+    updateDate: '2023-10-26',
+  },
+  // Business - Monday
+  {
+    id: 'biz-m1',
+    filiereId: 'business',
+    day: 'Lundi',
+    startTime: '09:00',
+    endTime: '12:00',
+    subject: 'Marketing Stratégique',
+    room: 'Salle 105',
+    professor: 'Mme. Morel',
+    isModified: false,
+    updateDate: '2023-09-15',
+  },
+  {
+    id: 'biz-m2',
+    filiereId: 'business',
+    day: 'Lundi',
+    startTime: '13:30',
+    endTime: '15:30',
+    subject: 'Économie Globale',
+    room: 'Amphi C',
+    professor: 'M. Dubois',
+    isModified: true,
+    updateDate: '2023-10-20',
+  },
+];
