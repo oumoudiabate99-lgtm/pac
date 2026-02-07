@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { FILIERES } from '@/lib/data';
@@ -26,9 +26,11 @@ const iconMap: Record<string, any> = {
   Languages: Languages,
 };
 
+const STORAGE_KEY = 'classchange_filieres';
+
 export default function Home() {
-  // Transformation des données statiques en State React
   const [filieres, setFilieres] = useState<Filiere[]>(FILIERES);
+  const [isLoaded, setIsLoaded] = useState(false);
   
   // État pour gérer le formulaire et le modal
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -37,24 +39,40 @@ export default function Home() {
     description: '',
   });
 
+  // 1. Charger les données du localStorage au montage du composant
+  useEffect(() => {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+    if (savedData) {
+      try {
+        setFilieres(JSON.parse(savedData));
+      } catch (e) {
+        console.error("Erreur lors de la lecture du localStorage", e);
+      }
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // 2. Sauvegarder dans le localStorage à chaque fois que 'filieres' change
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(filieres));
+    }
+  }, [filieres, isLoaded]);
+
   const handleAddFiliere = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newFiliere.name) return;
 
-    // Création d'un identifiant unique simplifié
     const id = newFiliere.name.toLowerCase().replace(/\s+/g, '-');
     
     const filiereToAdd: Filiere = {
       id: `${id}-${Math.random().toString(36).substring(2, 5)}`,
       name: newFiliere.name,
       description: newFiliere.description || 'Aucune description fournie.',
-      icon: 'Code', // Icône par défaut pour les nouveaux éléments
+      icon: 'Code',
     };
 
-    // Mise à jour de l'état : l'écran se rafraîchit automatiquement
     setFilieres([...filieres, filiereToAdd]);
-    
-    // Fermeture du modal et réinitialisation du formulaire
     setIsDialogOpen(false);
     setNewFiliere({ name: '', description: '' });
   };
@@ -77,7 +95,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Bouton d'action et Modal d'ajout */}
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
               <Button size="lg" className="rounded-2xl shadow-xl gap-2 h-14 px-8 font-bold text-lg hover:scale-105 transition-transform">
